@@ -1,15 +1,15 @@
-# Cobalt Strike Snapshot — 2026-11-28 UTC
+# Cobalt Strike Snapshot — 2026-11-29 UTC
 
 ## 수집 상태
-- 페치 성공: cloud.google.com/security/resources/m-trends-executive-edition (JS 렌더링, 본문 텍스트 추출 안 됨); www.microsoft.com/security/blog/?p=86932 (2018년 YTTRIUM/APT29 스피어피싱 글, 신규 CS 콘텐츠 아님)
-- 페치 차단: thedfirreport.com, sophos.com, www.recordedfuture.com, unit42.paloaltonetworks.com (4개 모두 ENOTFOUND, 이번 실행 신규 확인 — 프롬프트가 지정한 "untested" 목록 전부 차단 확인됨)
-- 검증: 누적 변경 없음 / 미검증: 0건 (신규 IOC 값 없음) / 검토 필요: 51건 (2건 추가)
+- 페치 성공: cloud.google.com/blog/topics/threat-intelligence (신규 CS 콘텐츠 없음); www.microsoft.com/en-us/security/blog/?s=cobalt+strike (신규 CS 콘텐츠 없음, 2021년 Solorigate/TEARDROP가 여전히 최상단)
+- 페치 차단: community.gurucul.com, www.technadu.com, cybersecuritynews.com, gurucul.com, gbhackers.com, censys.com (6개 모두 ENOTFOUND, 5개는 이번 실행 신규 확인 — cybersecuritynews.com은 기존 알려진 차단 목록에 이미 포함)
+- 검증: 누적 변경 없음 / 미검증: 신규 워터마크 1건 (Tropic Trooper "520") / 검토 필요: 53건 (2건 추가)
 
 ## 최근 캠페인 (최근 60일)
 
-캠페인 수준의 전적으로 새로운 보고는 이번 실행에서도 없음 (41일 연속 조용한 날, 스트릭: 2026-10-13 ~ 2026-11-27). 6개 필수 검색 쿼리는 모두 기존에 기록된 캠페인/IOC만 재노출함 (The Gentlemen/CountLoader, SNOWLIGHT/GoCobaltStrike, StrikeShark/SharkLoader, Nitrogen, Aur0ra, Storm-0501/Embargo).
+캠페인 수준의 전적으로 새로운 보고는 이번 실행에서도 없음 (42일 연속 조용한 날, 스트릭: 2026-10-13 ~ 2026-11-28). 6개 필수 검색 쿼리는 모두 기존에 기록된 캠페인/IOC만 재노출함 (The Gentlemen/CountLoader, SNOWLIGHT/GoCobaltStrike, StrikeShark/SharkLoader, Nitrogen, Aur0ra, Storm-0501/Embargo).
 
-이번 실행에서 처음 접근을 시도한 www.microsoft.com/security/blog/?p=86932가 성공적으로 페치됨: 2018-12-03 Microsoft Defender Security Research Team 글로, 미국 싱크탱크/비영리단체를 겨냥한 OneDrive 테마 스피어피싱 캠페인을 다루며 2단계 페이로드로 Cobalt Strike를 사용(제3자 연구자들이 APT29/CozyBear로 연결, Microsoft 자체 YTTRIUM 귀속은 미확정). SHA-1 해시, 도메인 pandorasong[.]com, IP 95.216.59.92 확인됨 — 그러나 8년 전 자료이고 해시가 SHA-1(본 트래커는 SHA-256만 기록)이며 인프라가 거의 확실히 재할당되었을 것으로 판단되어, 기존에 ~5년 지난 UNC2628/DarkSide 2021 인프라를 처리한 방식과 동일하게 **어떤 IOC 파일에도 추가하지 않음** — 참고용 기록만 남김 (`iocs/watermarks-and-profiles.md` 참조).
+이번 실행에서 처음 접근을 시도한 Tropic Trooper(일명 APT23/KeyBoy) 관련 2차 출처들(community.gurucul.com, gurucul.com, technadu.com, gbhackers.com)이 모두 신규로 차단 확인됨 — 원문(Zscaler ThreatLabz, 2026-04-22, zscaler.com은 2026-11-27에 이미 차단 확인됨) 역시 접근 불가. 검색 스니펫에 따르면 Tropic Trooper가 AdaptixC2 Beacon + GitHub 기반 커스텀 리스너로 전환했으며, 동일 스테이징 서버에서 워터마크 **520**을 가진 Cobalt Strike Beacon과 EntryShell 백도어가 함께 발견됨 — 구체적 C2 IP/도메인/해시는 스니펫에 공개되지 않았고, 보고서 날짜(2026-04-22)가 60일 기준을 초과하여 이 섹션에는 등재하지 않음 (워터마크 섹션에 신규 기록).
 
 ## 공격자 C2 팀서버 (차단 대상) (6)
 - 108.61.242[.]65 — KnowledgeDeliver/CVE-2026-5426 또는 BlackByte 관련 검증된 캠페인 C2 — verified
@@ -21,8 +21,8 @@
 
 (도메인 없음)
 
-## 검토 필요 — 스캐너 탐지만 된 팀서버 (차단 금지) (51)
-- 신규 2건 추가: 8.152.2[.]86, 158.247.194[.]144 — SocRadar IOC Radar 피드가 "Cobalt Strike" 악성코드 패밀리로 태깅(고신뢰도), 캠페인/공격자 귀속 없음 — 스캐너/피드 분류만, 차단 금지. 나머지 49건은 변경 없음. 상세는 `iocs/needs-review.txt` 참조.
+## 검토 필요 — 스캐너 탐지만 된 팀서버 (차단 금지) (53)
+- 신규 2건 추가: 104.194.10[.]206, 195.123.241[.]147 — ANY.RUN malware-trends 피드가 "Cobalt Strike"로 태깅, 마지막 관측 2026-03-20, 캠페인/공격자 귀속 없음 — 스캐너/피드 분류만, 차단 금지. 나머지 51건은 변경 없음. 상세는 `iocs/needs-review.txt` 참조.
 
 ## JARM 헌팅 신호 (차단 용도 아님) (3)
 - 변경 없음. `07d14d16d21d21d00042d41d00041de5fb3038104f457d92ba02e9311512c2`, `07d14d16d21d21d07c42d41d00041d24a458a375eef0c576d23a7bab9a9fb1`, `2ad2ad16d2ad2ad00042d42d00042ddb04deffa1705e2edc44cae1ed24a4da` — 모두 일반 헌팅 신호, 캠페인 특정 아님.
@@ -33,8 +33,8 @@
 - **1473793097 / 1357776117** — "The Gentlemen"/CountLoader 체인 특정 값 (미검증, Silent Push)
 - **BeudtKgqnlm0Ruvf+VYxuw==** — APT24 특정 워터마크 해시 (검증됨, Mandiant)
 - **666** — Storm-0501 고유 변조 워터마크 (검증됨, Microsoft, 2024-09-26)
+- **520 (신규, 미검증)** — Tropic Trooper(APT23/KeyBoy) 고유 워터마크로 보도됨 (Zscaler ThreatLabz, 2026-04-22, 원문·2차 출처 모두 접근 차단, 검색 스니펫만). AdaptixC2 + Cobalt Strike Beacon 체인에서 발견, 공유/크랙판 값이 아닌 행위자 특정 값으로 보도 — 추가 확인 전까지는 참고 피벗.
 - Manatee Tempest/EvilCorp — Cobalt Strike 로더 공급자 역할 (검증됨, Microsoft, IOC 값 없음)
-- 이번 실행 신규 워터마크/프로파일 값 없음. 2018년 YTTRIUM/APT29 글은 참고 기록만 남김 (IOC 아님).
 - 전체 목록은 `iocs/watermarks-and-profiles.md` 참조 (누적)
 
 ## 파일 해시 (8)
@@ -48,13 +48,12 @@
 - de09ec092b11a1396613846f6b082e1e1ee16ea270c895ec6e4f553a13716304 — beacon — Storm-0501/Embargo ransomware — verified
 - ee80f3e3ad43a283cbc83992e235e4c1b03ff3437c880be02ab1d15d92a8348a — beacon — Storm-0501/Embargo ransomware — verified
 
-(2018년 YTTRIUM/APT29 글의 4개 SHA-1 해시는 본 트래커 형식상 제외됨 — SHA-256만 기록)
-
 ## 호스트 IOC · 행위
 - SMB BEACON named pipe `\\.\pipe\UIA_PIPE_*` (UNC2628/DarkSide)
 - DNS BEACON 서브도메인 패턴 `h.dns.<C2 domain>`, `ridoj4.<8자>.dns.<C2 domain>` 등 (UNC4393/BASTA)
 - Beacon이 `rundll32.exe`(.dll)/`regsvr32.exe`(.ocx)로 실행됨 (Storm-0501)
 - Cobalt Strike Beacon이 `thread_indirect.exe`로 위장 (Devmine 스푸핑 침해, 미검증)
+- GitHub Issues/Contents API를 악용한 커스텀 비콘 리스너와 동일 스테이징 서버의 Cobalt Strike Beacon (Tropic Trooper, 미검증)
 - 팀서버 기본 TCP 50050 포트, 기본 spawn_to `rundll32.exe`, 기본 차단 User-Agent curl/wget (Mandiant 팀서버 아키텍처 참조 문서)
 - 자세한 내용은 `iocs/watermarks-and-profiles.md` 참조
 
@@ -64,10 +63,10 @@
 - 신규 해시: 없음
 - 승격(미검증→검증): 없음
 - 분류 변경: 없음
-- 검토 필요 신규 추가: 2건 (8.152.2.86, 158.247.194.144 — SocRadar IOC Radar 피드, 스캐너 분류만)
+- 검토 필요 신규 추가: 2건 (104.194.10.206, 195.123.241.147 — ANY.RUN malware-trends 피드, 스캐너 분류만)
 - 신규 JARM 후보: 없음
-- 신규 워터마크/배경 귀속 노트: 1건 추가 (2018 YTTRIUM/APT29 참고 기록, IOC 아님)
-- 네트워크 범위 확인: 프롬프트가 지정한 "untested" 4개 도메인(thedfirreport.com, sophos.com, recordedfuture.com, unit42.paloaltonetworks.com) 전부 ENOTFOUND로 신규 차단 확인됨 — 더 이상 "untested" 목록에 남은 후보 없음. 1차 출처 접근 가능 도메인은 여전히 microsoft.com, cloud.google.com 뿐으로 재확인됨. 41번째 연속 조용한 날 (검증된 공격자 C2/캠페인 수준 신규 발견 없음, 스트릭: 2026-10-13 ~ 2026-11-27).
+- 신규 워터마크: 1건 추가 (520 — Tropic Trooper/APT23/KeyBoy, 미검증, IOC 값 없음)
+- 네트워크 범위 확인: 이번 실행에서 신규 차단 확인된 도메인 5개 (community.gurucul.com, technadu.com, gurucul.com, gbhackers.com, censys.com). 1차 출처 접근 가능 도메인은 여전히 microsoft.com, cloud.google.com 뿐으로 재확인됨. 42번째 연속 조용한 날 (검증된 공격자 C2/캠페인 수준 신규 발견 없음, 스트릭: 2026-10-13 ~ 2026-11-28).
 
 ## 차단 운영 포맷 (복붙용)
 
@@ -82,10 +81,11 @@
 ```
 
 ## 출처
-- [Microsoft Security Blog — spear-phishing campaign (2018-12-03)](https://www.microsoft.com/security/blog/?p=86932) — 2018-12-03 — fetched (2018년 캠페인, 신규 IOC 미채택)
-- [Google Cloud — M-Trends 2026 Executive Edition](https://cloud.google.com/security/resources/m-trends-executive-edition) — 2026 — fetched (JS 렌더링, 본문 없음)
-- [The DFIR Report — Cobalt Strike and a Pair of SOCKS Lead to LockBit Ransomware](https://thedfirreport.com/?p=41604) — 2025-01-27 — blocked (ENOTFOUND, 신규 확인)
-- [Sophos — AI used in Aur0ra ransomware testing and execution](https://sophos.com/en-us/blog/ai-used-in-aur0ra-ransomware-testing-and-execution) — 2026 — blocked (ENOTFOUND, 신규 확인)
-- [Recorded Future — 2025 Year in Review: Malicious Infrastructure](https://www.recordedfuture.com/research/2025-year-in-review-malicious-infrastructure) — 2025 — blocked (ENOTFOUND, 신규 확인)
-- [Unit 42 — Cobalt Strike Team Server](https://unit42.paloaltonetworks.com/cobalt-strike-team-server/) — N/A — blocked (ENOTFOUND, 신규 확인)
-- [SocRadar IOC Radar — Cobalt Strike](https://socradar.io/free-tools/ioc-radar/malware/cobalt-strike) — 2026-07 — search-snippet only (socradar.io, known-blocked)
+- [Google Cloud — Threat Intelligence Blog index](https://cloud.google.com/blog/topics/threat-intelligence) — 2026 — fetched (신규 CS 콘텐츠 없음)
+- [Microsoft Security Blog — "cobalt strike" search](https://www.microsoft.com/en-us/security/blog/?s=cobalt+strike) — N/A — fetched (신규 CS 콘텐츠 없음, 2021년 글이 최상단)
+- [Zscaler ThreatLabz — Tropic Trooper Pivots to AdaptixC2 and Custom Beacon Listener](https://www.zscaler.com/blogs/security-research/tropic-trooper-pivots-adaptixc2-and-custom-beacon-listener) — 2026-04-22 — blocked (search-snippet only, zscaler.com 기존 차단)
+- [Gurucul — Tropic Trooper Pivots to AdaptixC2 and Custom Beacon Listener](https://community.gurucul.com/articles/ThreatResearch/Tropic-Trooper-Pivots-to-AdaptixC2-and-24-4-2026) — 2026-04 — blocked (ENOTFOUND, 신규 확인)
+- [Technadu — Suspected Belarusian State Nexus Actors Target Ukraine with New Cobalt Strike Cyberespionage Campaign](https://www.technadu.com/?p=627880) — N/A — blocked (ENOTFOUND, 신규 확인)
+- [GBHackers — Tropic Trooper Uses Custom Beacon](https://gbhackers.com/tropic-trooper-uses-custom-beacon/amp/) — N/A — blocked (ENOTFOUND, 기존 차단 재확인)
+- [Censys — Recap of a Suspicious Surge in Cobalt Strike](https://censys.com/?p=778) — N/A — blocked (ENOTFOUND, 신규 확인)
+- [ANY.RUN — Cobalt Strike malware trends](https://any.run/malware-trends/CobaltStrike) — 2026-03-20 (last seen) — search-snippet only (not fetched this run)
