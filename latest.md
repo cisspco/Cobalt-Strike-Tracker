@@ -1,15 +1,17 @@
-# Cobalt Strike Snapshot — 2026-12-03 UTC
+# Cobalt Strike Snapshot — 2026-12-04 UTC
 
 ## 수집 상태
-- 페치 성공: [cloud.google.com/blog/topics/threat-intelligence](https://cloud.google.com/blog/topics/threat-intelligence), [www.microsoft.com/en-us/security/blog (검색)](https://www.microsoft.com/en-us/security/blog/?s=cobalt+strike)
-- 페치 차단: hunt.io, www.silentpush.com (the-gentlemen-raas, gentlemen-ransomware), gbhackers.com, securelist.com, recordedfuture.com — 모두 이전 실행에서 이미 차단 확인된 도메인(신규 차단 확인 없음)
+- 페치 성공: [cloud.google.com/blog/topics/threat-intelligence](https://cloud.google.com/blog/topics/threat-intelligence), [cloud.google.com/blog/products/identity-security](https://cloud.google.com/blog/products/identity-security)
+- 페치 차단: thedfirreport.com, unit42.paloaltonetworks.com, recordedfuture.com, group-ib.com, malpedia.caad.fkie.fraunhofer.de (신규 차단 확인)
 - 검증: 8 / 미검증: 46 / 검토 필요: 53
 
 ## 최근 캠페인 (최근 60일)
 
-이번 실행에서 60일 이내의 신규 네임드 캠페인은 발견되지 않았습니다. (46일 연속 "조용한 날" — 2026-10-13부터 지속)
+이번 실행에서 60일 이내의 신규 네임드 캠페인은 발견되지 않았습니다. (47일 연속 "조용한 날" — 2026-10-13부터 지속)
 
-기존에 기록된 캠페인(아래 "출처" 참고)은 모두 이전 실행에서 이미 확인된 것입니다: StrikeShark/SharkLoader, The Gentlemen/CountLoader(Check Point DFIR 보고서로 교차검증, C2 91.107.247.163), SNOWLIGHT/GoCobaltStrike(크랙판 재구현), Nitrogen/BlackCat, Operation FrostBeacon(Seqrite), Aur0ra, Tropic Trooper(watermark 520), Storm-0501/Embargo(verified), UNC2628/DarkSide(2021, stale).
+기존에 기록된 캠페인(아래 "출처" 참고)은 모두 이전 실행에서 이미 확인된 것입니다: StrikeShark/SharkLoader, The Gentlemen/CountLoader(C2 91.107.247.163, Check Point DFIR 교차검증), SNOWLIGHT/GoCobaltStrike(크랙판 재구현), Nitrogen/BlackCat, Operation FrostBeacon(Seqrite), Tropic Trooper(watermark 520), Devmine/AdaptixC2+Cobalt Strike 침해(미귀속), Storm-0501/Embargo(verified), UNC2628/DarkSide(2021, stale).
+
+**신규 미확인 리드 (IOC 없음)**: Malpedia의 APT29(Midnight Blizzard) 페이지가 ReversingLabs의 "How RL mapped a Midnight Blizzard-linked campaign from two hashes" (2026-10-15)를 인용하나, 해당 글이 Cobalt Strike를 구체적으로 다루는지 스니펫만으로는 확인 불가 — IOC 없음, 캠페인 목록에 추가하지 않음.
 
 ## 공격자 C2 팀서버 (차단 대상) (0)
 - 없음 — 이번 추적기 기준(특정 범죄/국가 연계 캠페인에 명시적으로 귀속된 호스트만 해당)을 충족하는 신규 항목 없음. 기존 Storm-0501/Embargo 귀속 IP 6건은 `iocs/ips.txt`에 누적(변경 없음).
@@ -43,7 +45,7 @@
 - 신규 해시: 없음
 - 승격(미검증→검증): 없음
 - 분류 변경: 없음
-- 기타: 없음 — 순수 재확인(reconfirmation) 실행. 시도한 6개 비-Google/Microsoft 대상(hunt.io, silentpush.com x2, gbhackers.com, securelist.com, recordedfuture.com) 모두 이전에 이미 차단 확인된 도메인으로, 신규 차단 확인 없음. Google Cloud/Microsoft 재확인 결과 60일 이내 CS 관련 신규 포스트 없음.
+- 기타: Malpedia(malpedia.caad.fkie.fraunhofer.de) 신규 차단 확인. ReversingLabs/APT29(Midnight Blizzard) 미확인 리드 1건 기록(IOC 없음) — `iocs/watermarks-and-profiles.md` 참고. 순수 재확인(reconfirmation) 실행.
 
 ## 차단 운영 포맷 (복붙용)
 
@@ -59,10 +61,9 @@
 
 ## 출처
 - [Defining Cobalt Strike Components (Mandiant/Google Cloud Blog)](https://cloud.google.com/blog/topics/threat-intelligence/defining-cobalt-strike-components) — 2021-12-10 — fetched (재확인, 신규 내용 없음)
-- [Microsoft Security Blog search: "cobalt strike"](https://www.microsoft.com/en-us/security/blog/?s=cobalt+strike) — N/A — fetched (재확인, 신규 내용 없음)
-- [Hunt.io: Rare Watermark Links Cobalt Strike 4.10 Team Servers](https://hunt.io/blog/rare-watermark-links-cobalt-strike-team-servers-to-ongoing-suspicious-activity) — unknown — blocked
-- [Silent Push: The Gentlemen RaaS](https://www.silentpush.com/blog/the-gentlemen-raas/) — unknown — blocked
-- [Silent Push: No Place to Hide (Gentlemen ransomware)](https://www.silentpush.com/blog/gentlemen-ransomware/) — unknown — blocked
-- [GBHackers: Hackers Deploy Cobalt Strike Beacon](https://gbhackers.com/hackers-deploy-cobalt-strike-beacon/) — 2026-09 — blocked
-- [Securelist: StrikeShark Campaign (Kaspersky GReAT)](https://securelist.com/strikeshark-campaign/120326/) — 2026-06 — blocked
-- [Recorded Future: 2025 Year in Review — Malicious Infrastructure](https://recordedfuture.com/research/2025-year-in-review-malicious-infrastructure) — 2025 — blocked
+- [Google Cloud Security & Identity Blog](https://cloud.google.com/blog/products/identity-security) — N/A — fetched (재확인, 신규 내용 없음)
+- [The DFIR Report: From a Single Click (Lunar Spider)](https://thedfirreport.com/?p=48447) — unknown — blocked
+- [Unit 42: Attackers Exploit Public Cobalt Strike Profiles](https://unit42.paloaltonetworks.com/attackers-exploit-public-cobalt-strike-profiles/) — unknown — blocked
+- [Recorded Future: 2025 Year in Review — Malicious Infrastructure](https://www.recordedfuture.com/research/2025-year-in-review-malicious-infrastructure) — 2025 — blocked
+- [Group-IB Blog](https://www.group-ib.com/blog/) — N/A — blocked
+- [Malpedia: APT29](https://malpedia.caad.fkie.fraunhofer.de/actor/apt29) — N/A — blocked (신규 차단 확인)
