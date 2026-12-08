@@ -1,17 +1,15 @@
-# Cobalt Strike Snapshot — 2026-12-07 UTC
+# Cobalt Strike Snapshot — 2026-12-08 UTC
 
 ## 수집 상태
-- 페치 성공: cloud.google.com/blog/topics/threat-intelligence/ransomware-ttps-shifting-threat-landscape (GTIG, 2026-03-16 발행), microsoft.com/en-us/security/security-insider/manatee-tempest (재확인, 신규 내용 없음)
-- 페치 차단: www.group-ib.com, recordedfuture.com, assets.recordedfuture.com, thedfirreport.com, unit42.paloaltonetworks.com, hunt.io, www.silentpush.com (전부 DNS 차단, ENOTFOUND — 기존 차단 목록과 일치, 신규로 열린 호스트 없음)
+- 페치 성공: cloud.google.com/blog/topics/threat-intelligence/defining-cobalt-strike-components (2021-12-10 발행, 일반 개요, 신규 IOC 없음)
+- 페치 차단: unit42.paloaltonetworks.com, www.silentpush.com, community.gurucul.com, securelist.com, www.seqrite.com (전부 DNS 차단, ENOTFOUND — 기존 차단 목록과 일치, 신규로 열린 호스트 없음)
 - 검증: 8 / 미검증: 48 / 검토 필요: 53
 
 ## 최근 캠페인 (최근 60일)
 
-이번 실행에서 60일 이내의 신규 네임드 캠페인은 발견되지 않았습니다. (50일 연속 "조용한 날" — 2026-10-13부터 지속)
+이번 실행에서 60일 이내의 신규 네임드 캠페인은 발견되지 않았습니다. (51일 연속 "조용한 날" — 2026-10-13부터 지속)
 
-WebSearch 스니펫에서 재확인된 기존 캠페인(신규 정보 없음): The Gentlemen/CountLoader(C2 91.107.247.163), SNOWLIGHT/GoCobaltStrike(China-nexus), Nitrogen→BlackCat, StrikeShark/SharkLoader, Storm-0501/Embargo(verified), UNC2628/DarkSide(verified, stale).
-
-**신규 검증 정보(IOC 없음, 트렌드 데이터)**: GTIG "Ransomware TTPs: A Shifting Threat Landscape" (cloud.google.com, fetched, 2026-03-16) — Cobalt Strike BEACON이 2025년 랜섬웨어 사건의 2%에서만 사용됨 (2021년 ~60% → 2022년 38% → 2023년 20% → 2024년 11% → 2025년 2%), AdaptixC2 등 신규 프레임워크로의 전환이 원인 중 하나로 지목됨. 이 보고서가 언급한 명명된 클러스터(UNC2165, UNC6021, UNC2465, UNC6276)는 Cobalt Strike가 아닌 MYTHIC/SQUIDGATE/FIREHAWK/SYSTEMBC와 연계되어 Cobalt Strike 전용 IOC는 없음 — 기존 미검증 "M-Trends 2026 BEACON 4위 하락" 스니펫을 정량적으로 보강하는 배경 정보로 `iocs/watermarks-and-profiles.md`에 기록.
+WebSearch 스니펫에서 재확인된 기존 캠페인(신규 정보 없음): The Gentlemen/CountLoader(C2 91.107.247.163), StrikeShark/SharkLoader(Securelist/Gurucul, 페치 차단), Operation FrostBeacon(Seqrite, Russia B2B 타겟팅, 페치 차단), Nitrogen→BlackCat, Storm-0501/Embargo(verified), UNC2628/DarkSide(verified, stale). Censys의 2025년 12월 스캐너 버스트 관측(귀속 없음, 신규 정보 아님)도 스니펫에서 재확인됨.
 
 ## 공격자 C2 팀서버 (차단 대상) (6)
 - 108.61.242.65 — Storm-0501/Embargo 랜섬웨어 체인, Microsoft 확인 — verified
@@ -37,7 +35,8 @@ WebSearch 스니펫에서 재확인된 기존 캠페인(신규 정보 없음): T
 - **520** — Tropic Trooper(APT23/KeyBoy) 추정 고유 값 ⚠️ (미검증).
 - **987654321** — 스캐너/피드 클러스터 공유값, 캠페인 귀속 없음 (로우 시그널).
 - **305419896** — Cisco Talos "domain fronting" 2021 캠페인(유출판) 관측값 ⚠️ (미검증, 60일 창 밖).
-- 변경 없음(차단 가능한 신규 워터마크 없음). GTIG BEACON 사용률 하락 트렌드 노트 신규 추가 — `iocs/watermarks-and-profiles.md` 참고.
+- **1473793097 / 1357776117** — The Gentlemen/CountLoader 체인 귀속 값 ⚠️ (미검증, 페치 차단 지속).
+- 변경 없음 (차단 가능한 신규 워터마크 없음). 상세 내역은 `iocs/watermarks-and-profiles.md` 참고.
 
 ## 파일 해시 (8)
 ### SHA-256
@@ -52,7 +51,7 @@ WebSearch 스니펫에서 재확인된 기존 캠페인(신규 정보 없음): T
 - 신규 해시: 없음
 - 승격(미검증→검증): 없음
 - 분류 변경: 없음
-- 기타: GTIG 랜섬웨어 TTP 보고서(cloud.google.com, 2026-03-16) 신규 페치 성공 — Cobalt Strike BEACON 사용률이 2025년 2%까지 하락했다는 정량 데이터 확보, IOC는 없음. Manatee Tempest(Microsoft) 재확인, 변경 없음. group-ib.com/recordedfuture.com/thedfirreport.com/unit42.paloaltonetworks.com/hunt.io/silentpush.com 전부 이번 실행에서도 DNS 차단 재확인 — 신규로 열린 소스 없음. 순수 재확인(reconfirmation) 실행 — 50일 연속 조용한 날.
+- 기타: cloud.google.com의 새로운 URL(Cobalt Strike 구성요소 설명 글, 2021-12-10)을 신규 페치했으나 IOC 없음 — 일반 배경 정보로만 기록. unit42.paloaltonetworks.com / www.silentpush.com / community.gurucul.com / securelist.com / www.seqrite.com 모두 이번 실행에서 DNS 차단 재확인 — 전부 기존 차단 목록과 일치, 신규로 열린 소스 없음. 순수 재확인(reconfirmation) 실행 — 51일 연속 조용한 날.
 
 ## 차단 운영 포맷 (복붙용)
 
@@ -67,12 +66,10 @@ WebSearch 스니펫에서 재확인된 기존 캠페인(신규 정보 없음): T
 ```
 
 ## 출처
-- [GTIG: Ransomware TTPs: A Shifting Threat Landscape](https://cloud.google.com/blog/topics/threat-intelligence/ransomware-ttps-shifting-threat-landscape) — 2026-03-16 — fetched
-- [Microsoft Security Insider — Manatee Tempest](https://www.microsoft.com/en-us/security/security-insider/manatee-tempest) — 2024-01-25 — fetched (재확인, 신규 내용 없음)
-- [Group-IB: New ShadowSyndicate Infrastructure](https://www.group-ib.com/blog/new-shadowsyndicate-infrastructure/) — unknown — blocked
-- [Recorded Future: A Multi-Method Approach to Identifying Rogue Cobalt Strike Servers](https://recordedfuture.com/cobalt-strike-servers) — unknown — blocked
-- [Recorded Future Insikt CTA-2026-0319 PDF](https://assets.recordedfuture.com/insikt-report-pdfs/2026/cta-2026-0319.pdf) — 2026-03-19 — blocked
-- [The DFIR Report: From a Single Click (Lunar Spider)](https://thedfirreport.com/2025/09/29/from-a-single-click-how-lunar-spider-enabled-a-near-two-month-intrusion/) — 2025-09-29 — blocked
+- [Google Cloud: Defining Cobalt Strike Components](https://cloud.google.com/blog/topics/threat-intelligence/defining-cobalt-strike-components) — 2021-12-10 — fetched
 - [Unit 42: Cobalt Strike Malleable C2](https://unit42.paloaltonetworks.com/cobalt-strike-malleable-c2/) — unknown — blocked
-- [Hunt.io: Rare Watermark Links Cobalt Strike 4.10 Team Servers](https://hunt.io/blog/rare-watermark-links-cobalt-strike-team-servers-to-ongoing-suspicious-activity) — unknown — blocked
+- [Unit 42: Attackers Exploit Public Cobalt Strike Profiles](https://unit42.paloaltonetworks.com/attackers-exploit-public-cobalt-strike-profiles/) — unknown — blocked
 - [Silent Push: No Place to Hide — The Gentlemen](https://www.silentpush.com/blog/gentlemen-ransomware/) — 2026-02 — blocked
+- [Gurucul: StrikeShark — Investigating a New Campaign Delivering Cobalt Strike Through SharkLoader](https://community.gurucul.com/articles/ThreatResearch/StrikeShark-Investigating-a-New-25-6-2026) — 2026-06-25 — blocked
+- [Securelist (Kaspersky GReAT): StrikeShark Campaign](https://securelist.com/strikeshark-campaign/120326/) — unknown — blocked
+- [Seqrite: Operation FrostBeacon](https://www.seqrite.com/blog/9560-2/) — unknown — blocked
