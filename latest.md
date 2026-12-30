@@ -1,62 +1,37 @@
-# Cobalt Strike Snapshot — 2026-12-29 UTC
+# Cobalt Strike Snapshot — 2026-12-30 UTC
 
 ## 수집 상태
-- 페치 성공: [Google Cloud Threat Intelligence 블로그 색인](https://cloud.google.com/blog/topics/threat-intelligence), [Microsoft Security Blog 검색("cobalt strike")](https://www.microsoft.com/en-us/security/blog/?s=cobalt+strike)
-- 페치 차단(신규 확인): sophos.com (www·bare 양쪽, Aur0ra 랜섬웨어 보고서), moltchat-agent-commons.onrender.com (신규 도메인, 위키형 미러 페이지로 위협 인텔 보고서 아님)
-- 검증: 6 / 미검증: 6 / 검토 필요: 53 (전일 대비 변동 없음)
+- 페치 성공: [M-Trends 2026 Executive Edition](https://cloud.google.com/security/resources/m-trends-executive-edition) (cloud.google.com), [Cloud Threat Horizons Report H1 2026](https://cloud.google.com/security/report/resources/cloud-threat-horizons-report-h1-2026) (cloud.google.com)
+- 페치 차단: thedfirreport[.]com (×3 시도, DNS 불능), unit42.paloaltonetworks[.]com (DNS 불능), www.recordedfuture[.]com (DNS 불능), europol.europa[.]eu (DNS 불능)
+- 검증: 8 / 미검증: 6 / 검토 필요: 53 (전일 대비 변동 없음)
 
 ## 최근 캠페인 (최근 60일)
+해당 기간(2026-11-01 ~ 2026-12-30) 내 Cobalt Strike가 확인된 구성요소(로더/비콘/C2)로 명시된 **신규** 캠페인·침해 사례 없음. 이번 실행에서 검색된 항목은 모두 기존에 기록된 캠페인(The Gentlemen/CountLoader, StrikeShark/SharkLoader, Nitrogen, Operation FrostBeacon, Storm-0501/Embargo 등)과 중복되거나, Cobalt Strike가 핵심 구성요소가 아닌 사례(AuditTeam/OpsAgent — "Cobalt Strike-유사" 자체 프레임워크일 뿐 실제 CS 아님, 기존 규칙에 따라 제외)였음.
 
-이번 실행에서 60일 이내 신규 캠페인 확인 없음. WebSearch 6개 질의에서 나온 모든 캠페인/IOC는 이미 본 트래커에 기록된 항목의 재보도였음:
-
-- The Gentlemen RaaS (CountLoader → Cobalt Strike, 워터마크 1473793097/1357776117, C2 91.107.247[.]163 — Silent Push + Check Point 교차귀속, 둘 다 미페치 상태 유지)
-- StrikeShark/SharkLoader 캠페인 (Kaspersky GReAT, Securelist — 차단됨)
-- Aur0ra 랜섬웨어 (Cobalt Strike 호스팅 인프라, Sophos — 이번 실행에서 신규 차단 확인)
-- Operation FrostBeacon (Seqrite, 러시아 B2B 대상, 커스텀 맬리어블 프로파일)
-- SNOWLIGHT/GoCobaltStrike (중국계, 크랙판 재구현 도구 — 정식 Cobalt Strike 아님)
-- Nitrogen → BlackCat/LockBit 전조 패턴
-- Censys 2025-12 YANCY/SonderCloud 인프라 급증 (개별 호스트 귀속 없음)
-- Hunt.io 러시아 호스팅 집계 (2026-01~04, 1,250개 이상 C2 서버, Cobalt Strike 변종 55개 — 개별 귀속 없음)
-- 상충하는 기본 JARM 참조값 3종
-
-제외 항목(Cobalt Strike 자체가 확인된 구성요소가 아님, 트래커 규칙에 따라 캠페인으로 기록하지 않음): "OpsAgent"/AuditTeam — "Cobalt Strike 유사" 기능만 제공하는 별도 프레임워크, 이번 실행에서도 재확인되어 제외.
-
-구글 클라우드 Threat Intelligence 블로그 색인(이번 실행 페치)에는 Cobalt Strike 관련 신규 게시물 없음. Microsoft 블로그 검색 결과도 2021-01-20 Solorigate/TEARDROP 글이 유일한 명시적 Cobalt Strike 언급으로, 변동 없음.
-
-## 공격자 C2 팀서버 (차단 대상) (6)
-- 108.61.242.65 — 기존 기록 (verified)
-- 109.206.243.59 — 기존 기록 (verified)
-- 146.70.78.43 — 기존 기록 (verified)
-- 45.150.108.213 — 기존 기록 (verified)
-- 87.120.254.39 — 기존 기록 (verified)
-- 92.204.160.240 — 기존 기록 (verified)
-
-변경 없음. 전체 목록 및 귀속 근거는 `iocs/ips.txt`, `iocs/needs-review.txt`, `iocs/watermarks-and-profiles.md` 참조.
+## 공격자 C2 팀서버 (차단 대상) (0)
+신규 없음. 기존 `iocs/ips.txt` 6건 유지(도메인 0건) — 모두 UNC2628/DarkSide(2021, Mandiant 검증) 귀속, 약 5년 경과로 재할당 가능성 높아 운영상 가치는 낮으나 귀속 기준 충족으로 유지.
 
 ## 검토 필요 — 스캐너 탐지만 된 팀서버 (차단 금지) (53)
-변경 없음. 전체 목록은 `iocs/needs-review.txt` 참조.
+변동 없음. 전체 목록은 `iocs/needs-review.txt` 참조.
 
-## JARM 헌팅 신호 (차단 용도 아님)
-변경 없음 (3개). 전체 목록은 `iocs/jarm.txt` 참조.
+## JARM 헌팅 신호 (차단 용도 아님) (3)
+변동 없음. `iocs/jarm.txt` 참조.
 
 ## 워터마크 · 맬리어블 프로파일
-- 워터마크 0 — 크랙판 공통값, 차단 신호 아님 (기존 기록, 변경 없음).
-- 워터마크 1 — 역시 크랙판 공통값으로 보고됨 (기존 기록, 변경 없음).
-- 이번 실행 신규 추가: 신규 차단 도메인 3건(sophos.com 양쪽 변형, moltchat-agent-commons.onrender.com) 확인 외 신규 워터마크/프로파일 내용 없음. 전체 내용은 `iocs/watermarks-and-profiles.md` 참조.
+변동 없음. 이번 실행에서 재확인(re-fetch)된 M-Trends 2026(BEACON 4위 하락) 및 Fortra 라이선스 폐기 건은 이미 이전 실행(각각 2026-12-07, 2026-12-20)에 기록되어 있어 신규 항목 아님 — `iocs/watermarks-and-profiles.md`에 재확인 로그만 추가.
 
 ## 파일 해시 (8)
-### SHA-256
-변경 없음. 전체 목록은 `iocs/sha256.txt` 참조.
+변동 없음. `iocs/sha256.txt` 참조.
 
 ## 호스트 IOC · 행위
-이번 실행에서 신규 항목 없음.
+변동 없음(기존 UNC4393/BASTA DNS 네이밍 패턴, UNC2628 SMB 파이프/서비스명 패턴 등 유지).
 
 ## 이번 실행 변경사항
 - 신규 C2: 없음
 - 신규 해시: 없음
 - 승격(미검증→검증): 없음
 - 분류 변경: 없음
-- 70번째 연속 조용한 날 (차단 대상 IOC 기준; streak: 2026-10-13 ~ 2026-12-28, 2026-12-29 계속)
+- 71번째 연속 "조용한 날"(block-safe 공격자 C2/캠페인급 신규 발견 없음) — 스트릭: 2026-10-13 ~ 2026-12-29, 2026-12-30까지 이어짐. 순수 재확인 실행(reconfirmation run)으로 신규 추가 없음.
 
 ## 차단 운영 포맷 (복붙용)
 
@@ -71,9 +46,10 @@
 ```
 
 ## 출처
-- [Google Cloud Threat Intelligence 블로그](https://cloud.google.com/blog/topics/threat-intelligence) — 상시 갱신 — fetched (신규 CS 콘텐츠 없음)
-- [Microsoft Security Blog 검색: cobalt strike](https://www.microsoft.com/en-us/security/blog/?s=cobalt+strike) — 상시 갱신 — fetched (2021-01-20 Solorigate/TEARDROP 글이 유일한 명시적 언급, 변동 없음)
-- Sophos: "AI Used in Aur0ra Ransomware Testing and Execution" — 2026 — blocked (신규 차단 확인)
-- Silent Push: "No Place to Hide — The Gentlemen" — 2026-02 — blocked (기존 차단 확인)
-- Check Point Research: "DFIR Report — The Gentlemen" — 2026 — blocked (기존 차단 확인)
-- Kaspersky GReAT (Securelist): "StrikeShark Campaign" — 2026-06 — blocked (기존 차단 확인)
+- [M-Trends 2026 Executive Edition](https://cloud.google.com/security/resources/m-trends-executive-edition) — 2026 (연례보고서, 정확한 발행일 미기재) — fetched
+- [Cloud Threat Horizons Report H1 2026](https://cloud.google.com/security/report/resources/cloud-threat-horizons-report-h1-2026) — 2026 — fetched (Cobalt Strike 미언급)
+- Fortra Cobalt Strike 라이선스 폐기 관련 다수 매체(securityweek.com, bleepingcomputer.com, darkreading.com, thehackernews.com, helpnetsecurity.com 등) — 2026-11-30~12-08 — blocked (모두 검색 스니펫만)
+- thedfirreport[.]com (Cobalt Strike+SOCKS→LockBit, Nitrogen→Sliver→BlackCat, Lunar Spider) — blocked (DNS 불능)
+- unit42.paloaltonetworks[.]com (South Asian espionage campaign) — blocked (DNS 불능)
+- www.recordedfuture[.]com (2025 Year in Review: Malicious Infrastructure) — blocked (DNS 불능)
+- europol.europa[.]eu (Cobalt Strike 악용 관련 글로벌 조치) — blocked (DNS 불능)
